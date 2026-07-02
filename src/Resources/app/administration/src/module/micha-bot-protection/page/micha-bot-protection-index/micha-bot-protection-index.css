@@ -1,0 +1,145 @@
+.micha-bp-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.micha-bp-stat {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 16px;
+    border: 1px solid #d1d9e0;
+    border-radius: 8px;
+    background: #f9fafb;
+}
+
+.micha-bp-stat__value {
+    font-size: 32px;
+    font-weight: 700;
+    color: #0e5f9b;
+}
+
+.micha-bp-stat__label {
+    font-size: 13px;
+    color: #52667a;
+    margin-top: 4px;
+}
+
+.micha-bp-chart {
+    display: flex;
+    align-items: flex-end;
+    gap: 6px;
+    height: 140px;
+    padding-top: 20px;
+}
+
+.micha-bp-chart__bar-wrapper {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-end;
+    height: 100%;
+}
+
+.micha-bp-chart__count {
+    font-size: 11px;
+    color: #52667a;
+    margin-bottom: 2px;
+}
+
+.micha-bp-chart__bar {
+    width: 100%;
+    max-width: 36px;
+    background: #0e5f9b;
+    border-radius: 3px 3px 0 0;
+    min-height: 2px;
+}
+
+.micha-bp-chart__label {
+    font-size: 10px;
+    color: #52667a;
+    margin-top: 4px;
+    white-space: nowrap;
+}
+
+.micha-bp-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+}
+
+.micha-bp-table th,
+.micha-bp-table td {
+    text-align: left;
+    padding: 8px 12px;
+    border-bottom: 1px solid #e5e9ed;
+}
+
+.micha-bp-table th {
+    font-weight: 600;
+    color: #52667a;
+    background: #f9fafb;
+}
+
+.micha-bp-badge {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 10px;
+    font-size: 12px;
+    background: #e5e9ed;
+    color: #2b3a48;
+}
+
+.micha-bp-badge--honeypot {
+    background: #fde8e8;
+    color: #9b1c1c;
+}
+
+.micha-bp-badge--time_validation {
+    background: #fdf6b2;
+    color: #723b13;
+}
+
+.micha-bp-badge--rate_limit {
+    background: #e1effe;
+    color: #1e429f;
+}
+
+.micha-bp-empty {
+    color: #52667a;
+    font-size: 14px;
+}
+
+.micha-bp-ai-hint {
+    color: #52667a;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.micha-bp-ai-result {
+    margin-top: 16px;
+    padding: 16px;
+    background: #f0f6ff;
+    border: 1px solid #b9d5f5;
+    border-radius: 8px;
+    font-size: 14px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+}
+
+.micha-bp-ai-error {
+    margin-top: 16px;
+    padding: 12px 16px;
+    background: #fde8e8;
+    border: 1px solid #f5b9b9;
+    border-radius: 8px;
+    color: #9b1c1c;
+    font-size: 13px;
+}
+
+.micha-bp-save-button {
+    margin-top: 16px;
+}

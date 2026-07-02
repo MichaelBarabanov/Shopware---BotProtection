@@ -1,0 +1,48 @@
+{
+    "michaBotProtection": {
+        "general": {
+            "title": "Bot Protection",
+            "description": "Protection against automated abuse of forms and endpoints"
+        },
+        "dashboard": {
+            "statsTitle": "Blocked requests",
+            "blockedToday": "Today",
+            "blockedWeek": "Last 7 days",
+            "blockedTotal": "Total",
+            "attemptsTitle": "Recent blocked attempts",
+            "noAttempts": "No requests have been blocked yet.",
+            "columnTime": "Time",
+            "columnEndpoint": "Endpoint",
+            "columnReason": "Reason",
+            "columnIp": "IP address",
+            "ipRemoved": "removed",
+            "loadError": "Blocked attempts could not be loaded."
+        },
+        "reasons": {
+            "honeypot": "Honeypot",
+            "time_validation": "Time validation",
+            "rate_limit": "Rate limit"
+        },
+        "endpoints": {
+            "contact_form": "Contact form",
+            "newsletter": "Newsletter",
+            "login": "Login",
+            "register": "Registration"
+        },
+        "ai": {
+            "title": "AI threat analysis",
+            "hint": "Uses Claude to create a short assessment of the blocked requests of the last 7 days. Only aggregated numbers are transferred, no IP addresses.",
+            "button": "Run analysis",
+            "loading": "Analyzing...",
+            "unknownError": "Unknown error during analysis.",
+            "networkError": "Network error"
+        },
+        "settings": {
+            "title": "Settings",
+            "saveButton": "Save settings",
+            "saving": "Saving...",
+            "saveSuccess": "Settings have been saved.",
+            "saveError": "Settings could not be saved."
+        }
+    }
+}

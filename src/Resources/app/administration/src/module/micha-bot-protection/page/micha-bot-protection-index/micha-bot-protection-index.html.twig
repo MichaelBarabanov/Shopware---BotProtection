@@ -1,0 +1,109 @@
+{% block micha_bot_protection_index %}
+<sw-page class="micha-bot-protection-index">
+
+    {% block micha_bot_protection_index_smart_bar %}
+    <template #smart-bar-header>
+        <h2>{{ $tc('michaBotProtection.general.title') }}</h2>
+    </template>
+    {% endblock %}
+
+    {% block micha_bot_protection_index_content %}
+    <template #content>
+        <sw-card-view>
+
+            {% block micha_bot_protection_index_stats %}
+            <sw-card :title="$tc('michaBotProtection.dashboard.statsTitle')" :is-loading="isLoading" position-identifier="micha-bot-protection-stats">
+                <div class="micha-bp-stats">
+                    <div class="micha-bp-stat">
+                        <span class="micha-bp-stat__value">{{ countToday }}</span>
+                        <span class="micha-bp-stat__label">{{ $tc('michaBotProtection.dashboard.blockedToday') }}</span>
+                    </div>
+                    <div class="micha-bp-stat">
+                        <span class="micha-bp-stat__value">{{ countWeek }}</span>
+                        <span class="micha-bp-stat__label">{{ $tc('michaBotProtection.dashboard.blockedWeek') }}</span>
+                    </div>
+                    <div class="micha-bp-stat">
+                        <span class="micha-bp-stat__value">{{ totalAll }}</span>
+                        <span class="micha-bp-stat__label">{{ $tc('michaBotProtection.dashboard.blockedTotal') }}</span>
+                    </div>
+                </div>
+
+                <div class="micha-bp-chart" v-if="!isLoading">
+                    <div class="micha-bp-chart__bar-wrapper"
+                         v-for="(day, index) in chartDays"
+                         :key="index"
+                         :title="day.label + ' - ' + day.count">
+                        <span class="micha-bp-chart__count">{{ day.count > 0 ? day.count : '' }}</span>
+                        <div class="micha-bp-chart__bar" :style="{ height: barHeight(day.count) }"></div>
+                        <span class="micha-bp-chart__label">{{ day.label }}</span>
+                    </div>
+                </div>
+            </sw-card>
+            {% endblock %}
+
+            {% block micha_bot_protection_index_attempts %}
+            <sw-card :title="$tc('michaBotProtection.dashboard.attemptsTitle')" :is-loading="isLoading" position-identifier="micha-bot-protection-attempts">
+                <p v-if="!isLoading && recentAttempts.length === 0" class="micha-bp-empty">
+                    {{ $tc('michaBotProtection.dashboard.noAttempts') }}
+                </p>
+
+                <table class="micha-bp-table" v-if="recentAttempts.length > 0">
+                    <thead>
+                        <tr>
+                            <th>{{ $tc('michaBotProtection.dashboard.columnTime') }}</th>
+                            <th>{{ $tc('michaBotProtection.dashboard.columnEndpoint') }}</th>
+                            <th>{{ $tc('michaBotProtection.dashboard.columnReason') }}</th>
+                            <th>{{ $tc('michaBotProtection.dashboard.columnIp') }}</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr v-for="attempt in recentAttempts" :key="attempt.id">
+                            <td>{{ formatDate(attempt.createdAt) }}</td>
+                            <td>{{ endpointLabel(attempt.endpoint) }}</td>
+                            <td>
+                                <span class="micha-bp-badge" :class="'micha-bp-badge--' + attempt.reason">
+                                    {{ reasonLabel(attempt.reason) }}
+                                </span>
+                            </td>
+                            <td>{{ attempt.ipAddress || $tc('michaBotProtection.dashboard.ipRemoved') }}</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </sw-card>
+            {% endblock %}
+
+            {% block micha_bot_protection_index_ai %}
+            <sw-card :title="$tc('michaBotProtection.ai.title')" position-identifier="micha-bot-protection-ai">
+                <p class="micha-bp-ai-hint">{{ $tc('michaBotProtection.ai.hint') }}</p>
+
+                <button class="sw-button sw-button--primary"
+                        :disabled="aiLoading"
+                        @click="runAiAnalysis">
+                    <span v-if="!aiLoading">{{ $tc('michaBotProtection.ai.button') }}</span>
+                    <span v-else>{{ $tc('michaBotProtection.ai.loading') }}</span>
+                </button>
+
+                <div v-if="aiResult" class="micha-bp-ai-result">{{ aiResult }}</div>
+                <div v-if="aiError" class="micha-bp-ai-error">{{ aiError }}</div>
+            </sw-card>
+            {% endblock %}
+
+            {% block micha_bot_protection_index_settings %}
+            <sw-card :title="$tc('michaBotProtection.settings.title')" position-identifier="micha-bot-protection-settings">
+                <sw-system-config ref="systemConfig" domain="MichaBotProtection.config"></sw-system-config>
+
+                <button class="sw-button sw-button--primary micha-bp-save-button"
+                        :disabled="isSavingConfig"
+                        @click="saveConfig">
+                    <span v-if="!isSavingConfig">{{ $tc('michaBotProtection.settings.saveButton') }}</span>
+                    <span v-else>{{ $tc('michaBotProtection.settings.saving') }}</span>
+                </button>
+            </sw-card>
+            {% endblock %}
+
+        </sw-card-view>
+    </template>
+    {% endblock %}
+
+</sw-page>
+{% endblock %}

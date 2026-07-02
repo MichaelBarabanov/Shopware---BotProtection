@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/element/cms-element-form/form-types/contact-form.html.twig' %}
+
+{% block cms_form_contact_hidden_fields %}
+    {{ parent() }}
+    {% sw_include '@MichaBotProtection/storefront/component/micha-bot-protection/fields.html.twig' %}
+{% endblock %}

@@ -1,0 +1,6 @@
+{% sw_extends '@Storefront/storefront/component/account/register.html.twig' %}
+
+{% block component_account_register_captcha %}
+    {{ parent() }}
+    {% sw_include '@MichaBotProtection/storefront/component/micha-bot-protection/fields.html.twig' %}
+{% endblock %}

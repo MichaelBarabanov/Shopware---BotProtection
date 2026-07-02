@@ -1,0 +1,41 @@
+{
+    "name": "michael-barabanov/shopware-bot-protection",
+    "description": "Application layer bot protection for Shopware 6 forms and endpoints",
+    "type": "shopware-platform-plugin",
+    "version": "1.0.0",
+    "license": "MIT",
+    "authors": [
+        {
+            "name": "Michael Barabanov",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "shopware/core": "~6.7.0"
+    },
+    "extra": {
+        "shopware-plugin-class": "MichaBotProtection\\MichaBotProtection",
+        "label": {
+            "de-DE": "Bot Protection",
+            "en-GB": "Bot Protection"
+        },
+        "description": {
+            "de-DE": "Schuetzt Formulare und Endpunkte vor automatisiertem Missbrauch: Honeypot, Rate Limiting und zeitbasierte Formularvalidierung mit Admin-Dashboard",
+            "en-GB": "Protects forms and endpoints against automated abuse: honeypot, rate limiting and time based form validation with admin dashboard"
+        },
+        "manufacturerLink": {
+            "de-DE": "https://github.com/MichaelBarabanov",
+            "en-GB": "https://github.com/MichaelBarabanov"
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "MichaBotProtection\\": "src/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "MichaBotProtection\\Tests\\": "tests/"
+        }
+    }
+}

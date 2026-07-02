@@ -1,0 +1,7 @@
+{
+    "michaBotProtection": {
+        "honeypotLabel": "Please leave this field empty",
+        "blockedGeneric": "Your request could not be processed. Please reload the page and try again.",
+        "blockedRateLimit": "Too many requests. Please try again in a few minutes."
+    }
+}

@@ -1,0 +1,25 @@
+# Dependencies
+/vendor/
+/node_modules/
+
+# Build artifacts
+/src/Resources/public/
+*.map
+
+# Environment
+.env
+.env.local
+*.Zone.Identifier
+
+# IDE
+.idea/
+.vscode/
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Test output
+/.phpunit.result.cache
+/.phpunit.cache/

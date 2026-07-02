@@ -1,0 +1,7 @@
+{
+    "michaBotProtection": {
+        "honeypotLabel": "Bitte lassen Sie dieses Feld leer",
+        "blockedGeneric": "Ihre Anfrage konnte nicht verarbeitet werden. Bitte laden Sie die Seite neu und versuchen Sie es erneut.",
+        "blockedRateLimit": "Zu viele Anfragen. Bitte versuchen Sie es in einigen Minuten erneut."
+    }
+}

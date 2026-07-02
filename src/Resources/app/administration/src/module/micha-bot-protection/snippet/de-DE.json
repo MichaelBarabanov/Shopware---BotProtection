@@ -1,0 +1,48 @@
+{
+    "michaBotProtection": {
+        "general": {
+            "title": "Bot Protection",
+            "description": "Schutz vor automatisiertem Missbrauch von Formularen und Endpunkten"
+        },
+        "dashboard": {
+            "statsTitle": "Geblockte Anfragen",
+            "blockedToday": "Heute",
+            "blockedWeek": "Letzte 7 Tage",
+            "blockedTotal": "Gesamt",
+            "attemptsTitle": "Letzte geblockte Versuche",
+            "noAttempts": "Bisher wurden keine Anfragen geblockt.",
+            "columnTime": "Zeitpunkt",
+            "columnEndpoint": "Endpunkt",
+            "columnReason": "Grund",
+            "columnIp": "IP-Adresse",
+            "ipRemoved": "entfernt",
+            "loadError": "Die geblockten Versuche konnten nicht geladen werden."
+        },
+        "reasons": {
+            "honeypot": "Honeypot",
+            "time_validation": "Zeitvalidierung",
+            "rate_limit": "Rate Limit"
+        },
+        "endpoints": {
+            "contact_form": "Kontaktformular",
+            "newsletter": "Newsletter",
+            "login": "Login",
+            "register": "Registrierung"
+        },
+        "ai": {
+            "title": "KI-Bedrohungsanalyse",
+            "hint": "Erstellt mit Claude eine kurze Einschaetzung der geblockten Anfragen der letzten 7 Tage. Es werden nur aggregierte Zahlen uebertragen, keine IP-Adressen.",
+            "button": "Analyse starten",
+            "loading": "Analysiere...",
+            "unknownError": "Unbekannter Fehler bei der Analyse.",
+            "networkError": "Netzwerkfehler"
+        },
+        "settings": {
+            "title": "Einstellungen",
+            "saveButton": "Einstellungen speichern",
+            "saving": "Speichere...",
+            "saveSuccess": "Einstellungen wurden gespeichert.",
+            "saveError": "Einstellungen konnten nicht gespeichert werden."
+        }
+    }
+}

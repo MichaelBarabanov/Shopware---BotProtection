@@ -1,0 +1,15 @@
+{# Bot protection fields: honeypot input and signed render timestamp.
+   The wrapper is moved off screen instead of using display:none so
+   simple bots that skip display:none fields still fill it in. #}
+{% set michaBpUid = random(899999) + 100000 %}
+<div style="position:absolute !important;left:-9999px !important;top:-9999px !important;width:1px;height:1px;overflow:hidden;"
+     aria-hidden="true">
+    <label for="micha-bp-website-{{ michaBpUid }}">{{ 'michaBotProtection.honeypotLabel'|trans }}</label>
+    <input type="text"
+           id="micha-bp-website-{{ michaBpUid }}"
+           name="micha_bp_website"
+           value=""
+           tabindex="-1"
+           autocomplete="off">
+</div>
+<input type="hidden" name="micha_bp_token" value="{{ michaBotProtectionToken() }}">
