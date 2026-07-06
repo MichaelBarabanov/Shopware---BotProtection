@@ -9,8 +9,8 @@ Application layer bot protection for Shopware 6. Protects forms and endpoints ag
 
 ## Features
 
-- **Honeypot field** - invisible form field in contact form, newsletter signup, registration and login. Hidden via off-screen positioning instead of display:none, which simple bots detect. If the field is filled, the request is treated as a bot and discarded.
-- **Rate limiting per endpoint** - configurable limits per endpoint (contact form, newsletter, login, registration). Checks IP and session combined, so a single abusive client is blocked without punishing a whole NAT or company network. Cookie-less bots are caught by a wider IP scoped limit.
+- **Honeypot field** - invisible form field in contact form, newsletter signup, registration, login and password recovery. Hidden via off-screen positioning instead of display:none, which simple bots detect. If the field is filled, the request is treated as a bot and discarded.
+- **Rate limiting per endpoint** - configurable limits per endpoint (contact form, newsletter, login, registration, password recovery). Checks IP and session combined, so a single abusive client is blocked without punishing a whole NAT or company network. Cookie-less bots are caught by a wider IP scoped limit.
 - **Time based form validation** - blocks forms that are submitted faster than a configurable threshold (typical bot behaviour). The render timestamp travels inside the form as an HMAC signed token, so it works together with HTTP caching and needs no session storage.
 - **Admin dashboard** - statistics, a 14 day chart, the most recent blocked attempts (time, IP, endpoint, reason) and the full plugin configuration on one page under Settings.
 - **AI threat analysis (optional)** - one click summary of the last 7 days of blocked requests, powered by Claude. Only aggregated counts are transferred, never IP addresses or user agents.
@@ -118,6 +118,7 @@ All settings are available in the admin under **Settings -> Bot Protection** (or
 | Newsletter limit | 5 | Max requests per window |
 | Login limit | 10 | Max attempts per window |
 | Registration limit | 5 | Max requests per window |
+| Password recovery limit | 5 | Max requests per window |
 | Delete log entries after | 30 days | Full deletion of blocked attempt entries |
 | Remove IP addresses after | 7 days | IPs are removed earlier than the rest of the entry |
 | Anthropic API Key | empty | Optional, enables the AI threat analysis |
@@ -133,7 +134,7 @@ The unit tests cover the core detection logic (rate limiter, time validation, ho
 
 ## Architecture
 
-- `Subscriber/FormProtectionSubscriber` - hooks into the kernel request after routing and checks the four protected routes
+- `Subscriber/FormProtectionSubscriber` - hooks into the kernel request after routing and checks the five protected routes
 - `Service/HoneypotValidator`, `Service/TimeValidator`, `Service/RateLimiter` - pure detection logic, unit tested
 - `Service/BlockedAttemptLogger` - writes blocked attempts through the DAL repository
 - `Core/Content/BlockedAttempt` - DAL entity for the log table

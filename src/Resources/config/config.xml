@@ -81,6 +81,13 @@
             <label lang="en-GB">Registration: max requests per window</label>
             <defaultValue>5</defaultValue>
         </input-field>
+
+        <input-field type="int">
+            <name>passwordRecoveryLimit</name>
+            <label>Passwort vergessen: max. Anfragen pro Fenster</label>
+            <label lang="en-GB">Password recovery: max requests per window</label>
+            <defaultValue>5</defaultValue>
+        </input-field>
     </card>
 
     <card>

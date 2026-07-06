@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.0 (2026-07-06)
+
+### Added
+- Honeypot field, rate limiting and time based validation now also protect the password recovery form ("forgot password"), a common target for spam and email enumeration
+
 ## 1.0.0 (2026-07-02)
 
 ### Added

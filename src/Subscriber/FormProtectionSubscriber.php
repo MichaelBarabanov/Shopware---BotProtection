@@ -53,6 +53,11 @@ class FormProtectionSubscriber implements EventSubscriberInterface
             'ajax' => false,
             'redirectRoute' => 'frontend.account.register.page',
         ],
+        'frontend.account.recover.request' => [
+            'endpoint' => 'password_recovery',
+            'ajax' => false,
+            'redirectRoute' => 'frontend.account.recover.page',
+        ],
     ];
 
     public function __construct(

@@ -27,7 +27,8 @@
             "contact_form": "Kontaktformular",
             "newsletter": "Newsletter",
             "login": "Login",
-            "register": "Registrierung"
+            "register": "Registrierung",
+            "password_recovery": "Passwort vergessen"
         },
         "ai": {
             "title": "KI-Bedrohungsanalyse",

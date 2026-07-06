@@ -13,6 +13,7 @@ class BotProtectionConfig
         'newsletter' => 5,
         'login' => 10,
         'register' => 5,
+        'password_recovery' => 5,
     ];
 
     private const RATE_LIMIT_KEYS = [
@@ -20,6 +21,7 @@ class BotProtectionConfig
         'newsletter' => 'newsletterLimit',
         'login' => 'loginLimit',
         'register' => 'registerLimit',
+        'password_recovery' => 'passwordRecoveryLimit',
     ];
 
     public function __construct(

@@ -27,7 +27,8 @@
             "contact_form": "Contact form",
             "newsletter": "Newsletter",
             "login": "Login",
-            "register": "Registration"
+            "register": "Registration",
+            "password_recovery": "Password recovery"
         },
         "ai": {
             "title": "AI threat analysis",
